@@ -1,0 +1,41 @@
+{
+  "viaje": "Viaje de fin de curso",
+  "reservas": [
+    {
+      "id": "R01",
+      "nombre": "Jon",
+      "apellido": "Doe",
+      "fecha": "2026-12-20",
+      "plazas": 2,
+      "asistencia": false,
+      "modificaciones": 0
+    },
+    {
+      "id": "R02",
+      "nombre": "María",
+      "apellido": "García",
+      "fecha": "2027-01-15",
+      "plazas": 4,
+      "asistencia": true,
+      "modificaciones": 0
+    },
+    {
+      "id": "R03",
+      "nombre": "Luis",
+      "apellido": "Pérez",
+      "fecha": "2026-12-05",
+      "plazas": 1,
+      "asistencia": false,
+      "modificaciones": 0
+    },
+    {
+      "id": "R04",
+      "nombre": "Ana",
+      "apellido": "López",
+      "fecha": "2027-02-02",
+      "plazas": 3,
+      "asistencia": true,
+      "modificaciones": 0
+    }
+  ]
+}
