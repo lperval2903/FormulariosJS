@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "title": "Hollow Knight",
+    "code": "HK-101",
+    "hours": 40,
+    "status": "RELEASED",
+    "genres": ["Action", "Indie"],
+    "notes": "Metroidvania clasico."
+  },
+  {
+    "id": 2,
+    "title": "Broken Prototype",
+    "code": "BP-2",
+    "hours": 0,
+    "status": "EARLY ACCESS",
+    "genres": ["Indie"]
+  },
+  {
+    "id": 3,
+    "title": "Civilization VI",
+    "code": "CIV-06",
+    "hours": 120,
+    "status": "RELEASED",
+    "genres": ["Strategy"],
+    "inStock": true,
+    "multiplayer": true,
+    "rating": 5,
+    "notes": ""
+  },
+  {
+    "id": 4,
+    "title": "Portal 2",
+    "code": "PRT-02",
+    "hours": 12,
+    "status": "RELEASED",
+    "genres": ["Puzzle"],
+    "inStock": false,
+    "multiplayer": true,
+    "rating": 5
+  },
+  {
+    "id": 5,
+    "title": "Old Arena",
+    "code": "OLD-99",
+    "hours": 15,
+    "status": "DISCONTINUED",
+    "genres": ["Action"],
+    "deleted": { "isDeleted": true }
+  }
+]

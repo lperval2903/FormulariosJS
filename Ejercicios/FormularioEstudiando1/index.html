@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game catalogue</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+    <!-- Barra superior -->
+    <div id="toolbar" class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Game catalogue</h1>
+        <div class="d-flex align-items-center gap-3">
+            <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="showDeleted">
+                <label class="form-check-label" for="showDeleted">Show deleted</label>
+            </div>
+            <button type="button" id="newBtn" class="btn btn-primary">+ New game</button>
+        </div>
+    </div>
+
+    <!-- Zona de mensajes -->
+    <div id="message" class="alert d-none" role="alert"></div>
+
+    <div class="row g-4">
+        <!-- Columna izquierda: Tabla -->
+        <div class="col-lg-7">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-2">
+                            <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Code</th>
+                                <th>Hours</th>
+                                <th>Status</th>
+                                <th>In stock</th>
+                                <th>Multiplayer</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                    <p id="counter" class="text-muted small mb-0"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna derecha: Formulario -->
+        <div class="col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 id="formTitle" class="h4 mb-3">New game</h2>
+                    <form id="gameForm" novalidate>
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Title</label>
+                            <input type="text" class="form-control" id="title" name="title">
+                            <div class="invalid-feedback" id="titleError"></div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label for="code" class="form-label">Code (6 chars)</label>
+                                <input type="text" class="form-control" id="code" name="code">
+                                <div class="invalid-feedback" id="codeError"></div>
+                            </div>
+                            <div class="col-6">
+                                <label for="hours" class="form-label">Hours</label>
+                                <input type="number" class="form-control" id="hours" name="hours">
+                                <div class="invalid-feedback" id="hoursError"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Status</label>
+                            <select class="form-select" id="status" name="status">
+                                <option value="">Choose...</option>
+                                <option value="RELEASED">RELEASED</option>
+                                <option value="EARLY ACCESS">EARLY ACCESS</option>
+                                <option value="DISCONTINUED">DISCONTINUED</option>
+                            </select>
+                            <div class="invalid-feedback" id="statusError"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label d-block">Genres</label>
+                            <div id="genresGroup" class="border rounded p-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="genres" value="Action" id="gAction">
+                                    <label class="form-check-label" for="gAction">Action</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="genres" value="Indie" id="gIndie">
+                                    <label class="form-check-label" for="gIndie">Indie</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="genres" value="Puzzle" id="gPuzzle">
+                                    <label class="form-check-label" for="gPuzzle">Puzzle</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="genres" value="RPG" id="gRpg">
+                                    <label class="form-check-label" for="gRpg">RPG</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="genres" value="Strategy" id="gStrategy">
+                                    <label class="form-check-label" for="gStrategy">Strategy</label>
+                                </div>
+                            </div>
+                            <div class="invalid-feedback" id="genresError"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label d-block">
+                                Multiplayer <span id="multiplayerNotSet" class="text-muted fst-italic small d-none">not set</span>
+                            </label>
+                            <div id="multiplayerGroup">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="multiplayer" id="mpYes" value="true">
+                                    <label class="form-check-label" for="mpYes">Yes</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="multiplayer" id="mpNo" value="false">
+                                    <label class="form-check-label" for="mpNo">No</label>
+                                </div>
+                            </div>
+                            <div class="invalid-feedback" id="multiplayerError"></div>
+                        </div>
+
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="inStock" name="inStock" checked>
+                            <label class="form-check-label" for="inStock">
+                                In stock <span id="inStockNotSet" class="text-muted fst-italic small d-none">not set</span>
+                            </label>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="rating" class="form-label">
+                                Rating <span id="ratingNotSet" class="text-muted fst-italic small d-none">not set</span>
+                            </label>
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="range" class="form-range" min="0" max="5" step="1" value="0" id="rating" name="rating">
+                                <span id="ratingStars" class="text-warning fs-5">☆☆☆☆☆</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <label for="notes" class="form-label">Notes</label>
+                                <span id="notesCounter" class="text-muted small">0/200</span>
+                            </div>
+                            <textarea class="form-control" id="notes" name="notes" rows="2"></textarea>
+                            <div class="invalid-feedback" id="notesError"></div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" id="submitBtn" class="btn btn-primary">Save</button>
+                            <button type="button" id="cancelBtn" class="btn btn-outline-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de confirmación Bootstrap -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmText" class="mb-0"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="confirmCancel">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmOk">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="./interface.js"></script>
+</body>
+</html>
