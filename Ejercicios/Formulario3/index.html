@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videoteca</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<main class="container my-4">
+  <h1 class="mb-3">Mi videoteca</h1>
+  <div id="mensajes"></div>
+
+  <!-- FILTROS -->
+  <div class="row g-2 mb-3">
+    <div class="col-md-5"><input id="f-texto" class="form-control" placeholder="Buscar por título o director"></div>
+    <div class="col-md-3">
+      <select id="f-genero" class="form-select"><!-- se rellena con JS --></select>
+    </div>
+    <div class="col-md-4 d-flex align-items-center">
+      <div class="form-check form-switch"><input id="f-vistas" type="checkbox" class="form-check-input" role="switch"><label class="form-check-label" for="f-vistas">Solo vistas</label></div>
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <div class="table-responsive bg-white rounded shadow-sm p-2 mb-1">
+    <table class="table table-hover align-middle mb-0">
+      <thead id="thead" class="user-select-none"><tr>
+        <th data-campo="titulo" role="button">Título</th><th data-campo="director" role="button">Director</th><th data-campo="generos" role="button">Géneros</th>
+        <th data-campo="duracion" role="button">Min</th><th data-campo="nota" role="button">Nota</th><th data-campo="vista" role="button">Vista</th><th></th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p id="contador" class="text-muted small mb-4"></p>
+
+  <!-- FORMULARIO -->
+  <form id="form" class="row g-2 bg-white rounded shadow-sm p-3" novalidate>
+    <h2 id="form-titulo" class="h5">Nueva película</h2>
+    <div class="col-md-4"><label class="form-label">Título</label><input id="titulo" class="form-control"><div class="invalid-feedback"></div></div>
+    <div class="col-md-3"><label class="form-label">Director</label><input id="director" class="form-control"><div class="invalid-feedback"></div></div>
+    <div class="col-md-3"><label class="form-label">Géneros</label>
+      <div id="generos" class="border rounded p-2 bg-white"><!-- checkboxes con JS --></div>
+      <div id="error-generos" class="text-danger small mt-1"></div></div>
+    <div class="col-md-1"><label class="form-label">Min</label><input id="duracion" type="number" class="form-control"><div class="invalid-feedback"></div></div>
+    <div class="col-md-1"><label class="form-label">Nota</label><input id="nota" type="number" class="form-control"><div class="invalid-feedback"></div></div>
+    <div class="col-12 d-flex align-items-center gap-3">
+      <div class="form-check"><input id="vista" type="checkbox" class="form-check-input"><label class="form-check-label" for="vista">Vista</label></div>
+      <button id="btn-guardar" class="btn btn-primary ms-auto">Crear</button>
+      <button id="btn-cancelar" type="button" class="btn btn-outline-secondary d-none">Cancelar</button>
+    </div>
+  </form>
+</main>
+<script type="module" src="interfaz.js"></script>
+</body>
+</html>

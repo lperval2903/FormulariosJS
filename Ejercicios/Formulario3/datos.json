@@ -1,0 +1,79 @@
+{
+  "coleccion": "Mi videoteca",
+  "peliculas": [
+    {
+      "id": 1,
+      "titulo": "Matrix",
+      "director": "Wachowski",
+      "generos": [
+        "Ciencia ficción",
+        "Acción"
+      ],
+      "duracion": 136,
+      "vista": true,
+      "nota": 9
+    },
+    {
+      "id": 2,
+      "titulo": "El Padrino",
+      "director": "Coppola",
+      "generos": [
+        "Drama",
+        "Crimen"
+      ],
+      "duracion": 175,
+      "vista": true,
+      "nota": 10
+    },
+    {
+      "id": 3,
+      "titulo": "Shrek",
+      "director": "Adamson",
+      "generos": [
+        "Animación",
+        "Comedia",
+        "Fantasía"
+      ],
+      "duracion": 90,
+      "vista": false,
+      "nota": 8
+    },
+    {
+      "id": 4,
+      "titulo": "Alien",
+      "director": "Scott",
+      "generos": [
+        "Ciencia ficción",
+        "Terror"
+      ],
+      "duracion": 117,
+      "vista": false,
+      "nota": 9
+    },
+    {
+      "id": 5,
+      "titulo": "Up",
+      "director": "Docter",
+      "generos": [
+        "Animación",
+        "Aventura",
+        "Comedia"
+      ],
+      "duracion": 96,
+      "vista": true,
+      "nota": 8
+    },
+    {
+      "id": 6,
+      "titulo": "Casablanca",
+      "director": "Curtiz",
+      "generos": [
+        "Drama",
+        "Romance"
+      ],
+      "duracion": 102,
+      "vista": false,
+      "nota": 9
+    }
+  ]
+}
